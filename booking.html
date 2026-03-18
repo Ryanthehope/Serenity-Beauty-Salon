@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | Serenity Beauty Salon</title>
+    <meta name="description" content="Book your beauty appointment online. Choose your preferred service, date, and time. Instant confirmation.">
+    <link rel="canonical" href="https://serenitybeauty.example.com/booking.html">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">Serenity Beauty</a>
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#testimonials">Reviews</a></li>
+                    <li><a href="booking.html" class="btn-primary">Book Online</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="booking-page">
+            <div class="container">
+                <div class="booking-container">
+                    <h1>Book Your Appointment</h1>
+                    <p style="text-align: center; color: var(--text-light); margin-bottom: 2rem;">
+                        Select your preferred service and time. We'll confirm your booking shortly.
+                    </p>
+                    
+                    <!-- Success Message -->
+                    <div id="successMessage" class="success-message hidden">
+                        <strong>Booking Confirmed!</strong><br>
+                        Thank you for booking with Serenity Beauty. We've sent a confirmation email to your address.
+                    </div>
+                    
+                    <!-- Error Message -->
+                    <div id="errorMessage" class="error-message hidden">
+                        <strong>Booking Failed</strong><br>
+                        <span id="errorText">Something went wrong. Please try again or call us at 0161 234 5678.</span>
+                    </div>
+                    
+                    <!-- Booking Form -->
+                    <form id="bookingForm" class="booking-form">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="07XXX XXXXXX">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service">Select Service *</label>
+                            <select id="service" name="service" required>
+                                <option value="">-- Choose a service --</option>
+                                <option value="facial-basic">Basic Facial - £45</option>
+                                <option value="facial-deluxe">Deluxe Facial - £65</option>
+                                <option value="facial-anti-aging">Anti-Aging Facial - £85</option>
+                                <option value="manicure">Manicure - £25</option>
+                                <option value="pedicure">Pedicure - £30</option>
+                                <option value="gel-nails">Gel Nails - £35</option>
+                                <option value="nail-art">Nail Art - £45</option>
+                                <option value="waxing-legs">Leg Waxing - £30</option>
+                                <option value="waxing-arms">Arm Waxing - £20</option>
+                                <option value="waxing-bikini">Bikini Waxing - £25</option>
+                                <option value="waxing-brazilian">Brazilian Waxing - £40</option>
+                                <option value="massage-swedish">Swedish Massage (60min) - £50</option>
+                                <option value="massage-deep-tissue">Deep Tissue Massage (60min) - £60</option>
+                                <option value="massage-aromatherapy">Aromatherapy Massage (60min) - £65</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="date">Preferred Date *</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="time">Preferred Time *</label>
+                            <select id="time" name="time" required>
+                                <option value="">-- Choose a time --</option>
+                                <option value="09:00">9:00 AM</option>
+                                <option value="09:30">9:30 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="10:30">10:30 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="11:30">11:30 AM</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="12:30">12:30 PM</option>
+                                <option value="13:00">1:00 PM</option>
+                                <option value="13:30">1:30 PM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="14:30">2:30 PM</option>
+                                <option value="15:00">3:00 PM</option>
+                                <option value="15:30">3:30 PM</option>
+                                <option value="16:00">4:00 PM</option>
+                                <option value="16:30">4:30 PM</option>
+                                <option value="17:00">5:00 PM</option>
+                                <option value="17:30">5:30 PM</option>
+                                <option value="18:00">6:00 PM</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="notes">Additional Notes (Optional)</label>
+                            <textarea id="notes" name="notes" rows="4" placeholder="Any special requests or information we should know?"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary btn-large" style="width: 100%;" id="submitBtn">
+                            Confirm Booking
+                        </button>
+                    </form>
+                    
+                    <p style="text-align: center; margin-top: 2rem; color: var(--text-light); font-size: 0.9rem;">
+                        Need help? Call us at <a href="tel:01612345678" style="color: var(--primary-color); font-weight: 600;">0161 234 5678</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Visit Us</h3>
+                    <p>123 Market Street<br>
+                    Manchester, M1 1AA<br>
+                    United Kingdom</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Opening Hours</h3>
+                    <p>Monday - Friday: 9am - 8pm<br>
+                    Saturday: 9am - 6pm<br>
+                    Sunday: 10am - 4pm</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <p>Phone: <a href="tel:01612345678">0161 234 5678</a><br>
+                    Email: <a href="mailto:hello@serenitybeauty.com">hello@serenitybeauty.com</a></p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">Facebook</a>
+                        <a href="#" aria-label="Instagram">Instagram</a>
+                        <a href="#" aria-label="TikTok">TikTok</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> Serenity Beauty Salon. All rights reserved. | <a href="#">Privacy Policy</a></p>
+                <p class="demo-notice">Demo site created by <a href="https://headstartwebdevelopment.com">Head Start Web Development</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts.js"></script>
+    <script type="module" src="booking.js"></script>
+</body>
+</html>

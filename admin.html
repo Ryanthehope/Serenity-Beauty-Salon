@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Serenity Beauty Salon</title>
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">Serenity Beauty</a>
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="booking.html" class="btn-primary">Book Online</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="admin-page">
+        <div class="admin-header">
+            <div class="container">
+                <h1>Booking Dashboard</h1>
+                <p style="color: var(--text-light);">Manage all customer appointments</p>
+            </div>
+        </div>
+        
+        <div class="container">
+            <!-- Filter Controls -->
+            <div style="background: white; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+                    <div style="flex: 1; min-width: 200px;">
+                        <label for="filterDate" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Filter by Date:</label>
+                        <input type="date" id="filterDate" style="padding: 8px; border: 1px solid var(--border-color); border-radius: 4px; width: 100%;">
+                    </div>
+                    <div style="flex: 1; min-width: 200px;">
+                        <label for="filterStatus" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Filter by Status:</label>
+                        <select id="filterStatus" style="padding: 8px; border: 1px solid var(--border-color); border-radius: 4px; width: 100%;">
+                            <option value="">All Statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; align-items: flex-end;">
+                        <button onclick="loadBookings()" class="btn-primary">Apply Filters</button>
+                        <button onclick="clearFilters()" class="btn-secondary">Clear</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Loading State -->
+            <div id="loadingState" style="text-align: center; padding: 3rem;">
+                <p style="color: var(--text-light); font-size: 1.1rem;">Loading bookings...</p>
+            </div>
+            
+            <!-- Error State -->
+            <div id="errorState" class="error-message hidden" style="max-width: 600px; margin: 2rem auto;">
+                <strong>Error Loading Bookings</strong><br>
+                <span id="errorStateText">Unable to load bookings. Please check your Supabase configuration.</span>
+            </div>
+            
+            <!-- Bookings Table -->
+            <div id="bookingsTableContainer" class="bookings-table hidden">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Date & Time</th>
+                            <th>Customer</th>
+                            <th>Contact</th>
+                            <th>Service</th>
+                            <th>Status</th>
+                            <th>Notes</th>
+                            <th>Created</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTableBody">
+                        <!-- Bookings will be inserted here -->
+                    </tbody>
+                </table>
+                
+                <div id="emptyState" style="text-align: center; padding: 3rem; display: none;">
+                    <p style="color: var(--text-light); font-size: 1.1rem;">No bookings found.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Visit Us</h3>
+                    <p>123 Market Street<br>
+                    Manchester, M1 1AA<br>
+                    United Kingdom</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Opening Hours</h3>
+                    <p>Monday - Friday: 9am - 8pm<br>
+                    Saturday: 9am - 6pm<br>
+                    Sunday: 10am - 4pm</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <p>Phone: <a href="tel:01612345678">0161 234 5678</a><br>
+                    Email: <a href="mailto:hello@serenitybeauty.com">hello@serenitybeauty.com</a></p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">Facebook</a>
+                        <a href="#" aria-label="Instagram">Instagram</a>
+                        <a href="#" aria-label="TikTok">TikTok</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> Serenity Beauty Salon. All rights reserved. | <a href="#">Privacy Policy</a></p>
+                <p class="demo-notice">Demo site created by <a href="https://headstartwebdevelopment.com">Head Start Web Development</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts.js"></script>
+    <script type="module" src="admin.js"></script>
+</body>
+</html>

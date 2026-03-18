@@ -1,0 +1,30 @@
+# Supabase credentials (if you add real keys)
+supabase-config.js
+
+# Node modules (if you later add npm packages)
+node_modules/
+package-lock.json
+
+# Environment variables
+.env
+.env.local
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build outputs
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
